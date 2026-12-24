@@ -1,0 +1,168 @@
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.form *,
+.form *::before,
+.form *::after {
+    box-sizing: border-box;
+}
+
+.form .form__lead {
+    margin: 0;
+}
+
+.form__row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.form__field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: #71857f;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.form__field input,
+.form__field select,
+.form__field textarea {
+    width: 100%;
+    padding: 0 14px;
+    border: 1px solid #dfe7e3;
+    border-radius: 12px;
+    background: #fff;
+    color: #17352d;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 400;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form__field input,
+.form__field select {
+    height: 46px;
+}
+
+.form__field textarea {
+    min-height: 92px;
+    padding: 12px 14px;
+    resize: vertical;
+}
+
+.form__field input::placeholder,
+.form__field textarea::placeholder {
+    color: #9aaaa5;
+}
+
+.form__field input:hover,
+.form__field select:hover,
+.form__field textarea:hover {
+    border-color: #b9cbc4;
+}
+
+.form__field input:focus-visible,
+.form__field select:focus-visible,
+.form__field textarea:focus-visible {
+    border-color: #e2704a;
+    box-shadow: 0 0 0 3px rgba(226, 112, 74, 0.25);
+    outline: none;
+}
+
+.form__submit {
+    height: 50px;
+    border: 0;
+    border-radius: 12px;
+    background: #c95a36;
+    color: #fff;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.form__submit:hover {
+    background: #b04a29;
+    transform: translateY(-2px);
+}
+
+.form__submit:active {
+    transform: translateY(0);
+}
+
+.form__submit:focus-visible {
+    outline: 3px solid #e2704a;
+    outline-offset: 2px;
+}
+
+.form__note {
+    color: #71857f;
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+@media (max-width: 760px) {
+    .header__container {
+        flex-wrap: wrap;
+        padding: 12px 16px;
+    }
+
+    .header__nav {
+        order: 3;
+        width: 100%;
+        gap: 20px;
+        overflow-x: auto;
+        padding: 4px;
+    }
+}
+
+@media (max-width: 480px) {
+    .form__row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Добавьте в конец ModalForm.module.css */
+
+.error {
+    margin: 0;
+    color: #b3361a;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.counter {
+    align-self: flex-end;
+    color: #9aaaa5;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.form__field input[aria-invalid='true'],
+.form__field textarea[aria-invalid='true'] {
+    border-color: #c95a36;
+    background: #fff8f5;
+}
+
+.form__field input[aria-invalid='true']:focus-visible,
+.form__field textarea[aria-invalid='true']:focus-visible {
+    box-shadow: 0 0 0 3px rgba(201, 90, 54, 0.25);
+}
+
+.success {
+    margin: 0;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: #e6f0ea;
+    color: #2f6f5e;
+    font-size: 14px;
+    font-weight: 600;
+}

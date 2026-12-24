@@ -1,5 +1,5 @@
 import classes from './Header.module.css'
-import { Button, Modal } from '../index.js'
+import { Button, Modal, ModalForm } from '../index.js'
 import { useState } from 'react'
 
 export const Header = () => {
@@ -60,43 +60,7 @@ export const Header = () => {
             </div>
 
             <Modal isOpen={open} title='Оставьте заявку' onClose={closeModal}>
-                <form className={classes.form} onSubmit={(e) => e.preventDefault()}>
-                    <p className={classes.form__lead}>
-                        Расскажите, какое жильё вы ищете, и мы свяжемся с вами в течение рабочего дня.
-                    </p>
-
-                    <div className={classes.form__row}>
-                        <label className={classes.form__field}>
-                            <span>Имя</span>
-                            <input type='text' name='name' placeholder='Как к вам обращаться' autoComplete='name' />
-                        </label>
-
-                        <label className={classes.form__field}>
-                            <span>Телефон</span>
-                            <input type='tel' name='phone' placeholder='+996 000 000 000' autoComplete='tel' />
-                        </label>
-                    </div>
-
-                    <label className={classes.form__field}>
-                        <span>Что ищете</span>
-                        <select name='type' defaultValue='flat'>
-                            <option value='flat'>Квартиру</option>
-                            <option value='house'>Дом</option>
-                            <option value='apartment'>Апартаменты</option>
-                        </select>
-                    </label>
-
-                    <label className={classes.form__field}>
-                        <span>Комментарий</span>
-                        <textarea name='comment' rows='3' placeholder='Бюджет, район, пожелания' />
-                    </label>
-
-                    <button type='submit' className={classes.form__submit}>Отправить заявку</button>
-
-                    <small className={classes.form__note}>
-                        Нажимая кнопку, вы соглашаетесь на обработку персональных данных.
-                    </small>
-                </form>
+                <ModalForm />   
             </Modal>
         </header>
     )
